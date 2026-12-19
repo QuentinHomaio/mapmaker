@@ -184,4 +184,13 @@ describe("idomaps-format round-trip", () => {
     const result = deserialize(JSON.stringify(parsed));
     expect(result.baseMapId).toBe("liberty");
   });
+
+  it.each([
+    ["voyager", "liberty"],
+    ["light", "positron"],
+    ["dark", "dark"],
+  ])("maps former CARTO base map %s to %s", (legacyId, expectedId) => {
+    const result = deserialize(serialize(MAP, [], legacyId));
+    expect(result.baseMapId).toBe(expectedId);
+  });
 });
