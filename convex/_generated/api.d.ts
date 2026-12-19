@@ -16,6 +16,7 @@ import type * as http from "../http.js";
 import type * as mapStats from "../mapStats.js";
 import type * as maps from "../maps.js";
 import type * as migrateVisibility from "../migrateVisibility.js";
+import type * as passwordCrypto from "../passwordCrypto.js";
 import type * as shared from "../shared.js";
 import type * as users from "../users.js";
 import type * as validators from "../validators.js";
@@ -35,6 +36,7 @@ declare const fullApi: ApiFromModules<{
   mapStats: typeof mapStats;
   maps: typeof maps;
   migrateVisibility: typeof migrateVisibility;
+  passwordCrypto: typeof passwordCrypto;
   shared: typeof shared;
   users: typeof users;
   validators: typeof validators;
