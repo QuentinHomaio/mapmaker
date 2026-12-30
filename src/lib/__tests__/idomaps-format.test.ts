@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { serialize, deserialize } from "../idomaps-format";
-import type { MapData, FeatureData, GroupData } from "../types";
+import type { MapData, FeatureData, GroupData, PolygonLegendEntry } from "../types";
 
 const MAP: MapData = {
   id: "test",
@@ -25,6 +25,7 @@ const POLYGON: FeatureData = {
   lineDecoration: "crosses",
   decorationSpacing: 40,
   fillPattern: "stripes-diagonal",
+  strokeColor: "#112233",
   shapeOrigin: "rectangle",
   geometry: { type: "Polygon", coordinates: [[[2, 46], [3, 46], [3, 47], [2, 47], [2, 46]]] },
 };
@@ -109,6 +110,25 @@ describe("idomaps-format round-trip", () => {
     expect(f.decorationSpacing).toBe(POLYGON.decorationSpacing);
     expect(f.fillPattern).toBe(POLYGON.fillPattern);
     expect(f.shapeOrigin).toBe(POLYGON.shapeOrigin);
+    expect(f.strokeColor).toBe(POLYGON.strokeColor);
+  });
+
+  it("leaves the polygon border color unset when it follows the fill", () => {
+    const json = serialize(MAP, [{ ...POLYGON, strokeColor: undefined }], "osm");
+    expect(json).not.toContain("idomaps:strokeColor");
+    const [f] = deserialize(json).features;
+    if (f.type !== "polygon") throw new Error("unexpected type");
+    expect(f.strokeColor).toBeUndefined();
+  });
+
+  it("preserves the border color of polygon legend entries", () => {
+    const entry: PolygonLegendEntry = {
+      id: "e1", order: 0, featureType: "polygon", label: "Empire", color: "#3b82f6", opacity: 1,
+      smoothing: 0, strokeWidth: 3, lineStyle: "solid", lineDecoration: "none", decorationSpacing: 50,
+      fillPattern: "none", strokeColor: "#112233",
+    };
+    const result = deserialize(serialize(MAP, [], "osm", [], [entry]));
+    expect(result.legendEntries).toEqual([entry]);
   });
 
   it("preserves polyline properties", () => {

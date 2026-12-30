@@ -44,6 +44,7 @@ const idomapsProps = z
     "idomaps:borderWidth": z.number().min(0).max(50).optional(),
     "idomaps:smoothing": z.number().min(0).max(1).default(0),
     "idomaps:strokeWidth": z.number().min(0).max(50).default(3),
+    "idomaps:strokeColor": colorSchema.optional(),
     "idomaps:lineStyle": z
       .enum(["solid", "dotted", "dash-short", "dash-medium", "dash-long"])
       .default("solid"),
@@ -116,6 +117,7 @@ const legendEntrySchema = z.object({
   borderWidth: z.number().min(0).max(50).optional(),
   smoothing: z.number().min(0).max(1).optional(),
   strokeWidth: z.number().min(0).max(50).optional(),
+  strokeColor: colorSchema.optional(),
   lineStyle: z.enum(["solid", "dotted", "dash-short", "dash-medium", "dash-long"]).optional(),
   arrowStyle: z.enum(["none", "forward", "both"]).optional(),
   lineDecoration: z.enum(["none", "crosses", "crosses-free", "ticks", "triangles-up", "triangles-down", "arrows-down", "arrows-up", "railway"]).optional(),
@@ -247,6 +249,7 @@ export function serialize(
           props["idomaps:lineDecoration"] = f.lineDecoration;
           props["idomaps:decorationSpacing"] = f.decorationSpacing;
           props["idomaps:fillPattern"] = f.fillPattern;
+          if (f.strokeColor) props["idomaps:strokeColor"] = f.strokeColor;
           if (f.shapeOrigin) props["idomaps:shapeOrigin"] = f.shapeOrigin;
           break;
         case "polyline":
@@ -350,7 +353,7 @@ export function deserialize(raw: string): DeserializedMap {
     };
     switch (declaredType) {
       case "polygon":
-        return [{ ...base, type: "polygon" as const, shapeOrigin: p["idomaps:shapeOrigin"], smoothing: p["idomaps:smoothing"], strokeWidth: p["idomaps:strokeWidth"], lineStyle: p["idomaps:lineStyle"], lineDecoration: p["idomaps:lineDecoration"], decorationSpacing: p["idomaps:decorationSpacing"], fillPattern: p["idomaps:fillPattern"] }];
+        return [{ ...base, type: "polygon" as const, shapeOrigin: p["idomaps:shapeOrigin"], smoothing: p["idomaps:smoothing"], strokeWidth: p["idomaps:strokeWidth"], lineStyle: p["idomaps:lineStyle"], lineDecoration: p["idomaps:lineDecoration"], decorationSpacing: p["idomaps:decorationSpacing"], fillPattern: p["idomaps:fillPattern"], strokeColor: p["idomaps:strokeColor"] }];
       case "polyline":
         return [{ ...base, type: "polyline" as const, smoothing: p["idomaps:smoothing"], strokeWidth: p["idomaps:strokeWidth"], lineStyle: p["idomaps:lineStyle"], arrowStyle: p["idomaps:arrowStyle"], lineDecoration: p["idomaps:lineDecoration"], decorationSpacing: p["idomaps:decorationSpacing"] }];
       case "point": {

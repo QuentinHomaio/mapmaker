@@ -232,8 +232,9 @@ function drawPolygon(ctx: CanvasRenderingContext2D, f: FeatureData & { type: "po
   }
 
   // Stroke (always full opacity, like the map)
+  const strokeColor = f.strokeColor ?? f.color;
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = f.color;
+  ctx.strokeStyle = strokeColor;
   ctx.lineWidth = Math.max(Math.min(f.strokeWidth, 4), 1.5);
   const dash = DASH_MAP[f.lineStyle];
   ctx.setLineDash(dash ? dash.map((v) => v * 0.5) : []);
@@ -243,8 +244,8 @@ function drawPolygon(ctx: CanvasRenderingContext2D, f: FeatureData & { type: "po
 
   // Line decorations along the shape
   if (f.lineDecoration !== "none") {
-    ctx.fillStyle = f.color;
-    ctx.strokeStyle = f.color;
+    ctx.fillStyle = strokeColor;
+    ctx.strokeStyle = strokeColor;
     const decoSize = r * 0.55;
     const rawOffset = DECO_OFFSET_Y[f.lineDecoration] ?? 0;
     const offsetDist = -rawOffset * decoSize * 0.04;

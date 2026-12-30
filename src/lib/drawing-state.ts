@@ -27,6 +27,7 @@ export interface StrokeStyle {
   lineDecoration: LineDecoration;
   decorationSpacing: number;
   fillPattern: FillPattern;
+  strokeColor?: string;
 }
 
 export interface TextStyle {

@@ -36,6 +36,7 @@ export const featureSchema = z.object({
   borderWidth: z.number().min(0).max(12),
   smoothing: z.number().min(0).max(1),
   strokeWidth: z.number().min(0).max(10),
+  strokeColor: hexColor.optional(),
   lineStyle: z.enum(LINE_STYLE_VALUES),
   arrowStyle: z.enum(ARROW_STYLE_VALUES),
   lineDecoration: z.enum(LINE_DECORATION_VALUES),

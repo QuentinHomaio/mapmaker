@@ -36,6 +36,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import SliderField from "@/components/ui/SliderField";
 import ColorInput from "@/components/ui/ColorInput";
+import OptionalColorField from "@/components/ui/OptionalColorField";
 import {
   Select,
   SelectContent,
@@ -104,6 +105,7 @@ const TYPE_FORM_KEYS: Record<FeatureData["type"], (keyof FeatureFormValues)[]> =
       "lineDecoration",
       "decorationSpacing",
       "fillPattern",
+      "strokeColor",
       "hoverColor",
     ],
   };
@@ -181,6 +183,7 @@ function buildFeatureUpdate(
         lineDecoration: v.lineDecoration,
         decorationSpacing: v.decorationSpacing,
         fillPattern: v.fillPattern,
+        strokeColor: v.strokeColor || undefined,
         hoverColor: v.hoverColor || undefined,
       };
   }
@@ -244,8 +247,12 @@ export default function FeatureForm() {
   const featureId = selectedFeature?.id;
   useEffect(() => {
     if (!selectedFeature) return;
-    methods.reset(featureToFormValues(selectedFeature));
-    originalRef.current = { ...selectedFeature };
+    const initialValues = featureToFormValues(selectedFeature);
+    methods.reset(initialValues);
+    originalRef.current = {
+      ...buildFeatureUpdate(initialValues, selectedFeature.type),
+      ...selectedFeature,
+    };
     snapshotTakenRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [featureId]);
@@ -340,9 +347,10 @@ function TypeSpecificFields({ feature }: { feature: FeatureData }) {
     case "polygon":
       return (
         <>
+          {custom && <OptionalColorFormField name="strokeColor" label="Border color" fallbackLabel="Same as fill" />}
           {custom && <StrokeFields showArrows={false} />}
           {custom && <FillPatternSelect />}
-          {custom && <HoverColorField />}
+          {custom && <OptionalColorFormField name="hoverColor" label="Hover highlight" fallbackLabel="Use feature color" />}
         </>
       );
   }
@@ -828,41 +836,25 @@ function FillPatternSelect() {
   );
 }
 
-function HoverColorField() {
+function OptionalColorFormField({
+  name,
+  label,
+  fallbackLabel,
+}: {
+  name: "strokeColor" | "hoverColor";
+  label: string;
+  fallbackLabel: string;
+}) {
   const { watch, setValue } = useFormContext<FeatureFormValues>();
-  const hoverColor = watch("hoverColor");
-  const color = watch("color");
-  const enabled = !!hoverColor;
 
   return (
-    <Field label="Hover highlight">
-      <div className="flex gap-2 items-center">
-        <Button
-          type="button"
-          variant={enabled ? "default" : "outline"}
-          size="xs"
-          onClick={() =>
-            setValue("hoverColor", enabled ? undefined : color, {
-              shouldDirty: true,
-            })
-          }
-        >
-          {enabled ? "Custom color" : "Use feature color"}
-        </Button>
-        {enabled && (
-          <div className="flex-1">
-            <ColorInput
-              value={hoverColor ?? color}
-              onChange={(e) =>
-                setValue("hoverColor", (e.target as HTMLInputElement).value, {
-                  shouldDirty: true,
-                })
-              }
-            />
-          </div>
-        )}
-      </div>
-    </Field>
+    <OptionalColorField
+      label={label}
+      value={watch(name)}
+      fallback={watch("color")}
+      fallbackLabel={fallbackLabel}
+      onChange={(color) => setValue(name, color, { shouldDirty: true })}
+    />
   );
 }
 

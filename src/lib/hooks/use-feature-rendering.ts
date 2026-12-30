@@ -168,7 +168,7 @@ function ensureSourceAndLayers(map: maplibregl.Map) {
         "symbol-sort-key": ["get", "order"],
       },
       paint: {
-        "icon-color": ["get", "color"],
+        "icon-color": ["get", "strokeColor"],
         "icon-opacity": 1,
       },
       filter: [
@@ -185,7 +185,7 @@ function ensureSourceAndLayers(map: maplibregl.Map) {
     source: FEATURES_SOURCE,
     layout: { "line-cap": "butt" },
     paint: {
-      "line-color": ["get", "color"],
+      "line-color": ["get", "strokeColor"],
       "line-width": ["*", ["get", "strokeWidth"], 0.4],
       "line-offset": ["*", ["get", "strokeWidth"], 1.2],
       "line-opacity": ["get", "opacity"],
@@ -199,7 +199,7 @@ function ensureSourceAndLayers(map: maplibregl.Map) {
     source: FEATURES_SOURCE,
     layout: { "line-cap": "butt" },
     paint: {
-      "line-color": ["get", "color"],
+      "line-color": ["get", "strokeColor"],
       "line-width": ["*", ["get", "strokeWidth"], 0.4],
       "line-offset": ["*", ["get", "strokeWidth"], -1.2],
       "line-opacity": ["get", "opacity"],
@@ -258,7 +258,7 @@ function syncPerFeatureLayersSorted(
             type: "line",
             source: FEATURES_SOURCE,
             paint: {
-              "line-color": ["get", "color"],
+              "line-color": ["get", "strokeColor"],
               "line-width": ["get", "strokeWidth"],
               "line-opacity": 1,
               ...(dash ? { "line-dasharray": dash } : {}),
@@ -574,6 +574,7 @@ function buildGeoJSONSorted(
         color: f.color,
         opacity: f.opacity,
         hoverColor: f.hoverColor || f.color,
+        strokeColor: (f.type === "polygon" && f.strokeColor) || f.color,
         area: f.type === "polygon" ? polygonArea(displayGeometry) : 0,
         order: f.order,
         size: f.type === "point" ? f.size : 1,

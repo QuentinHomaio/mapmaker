@@ -158,6 +158,7 @@ export interface PolygonLegendEntry extends LegendEntryBase {
   lineDecoration: LineDecoration;
   decorationSpacing: number;
   fillPattern: FillPattern;
+  strokeColor?: string;
 }
 
 export interface TextLegendEntry extends LegendEntryBase {
@@ -202,6 +203,7 @@ export interface PolygonFeature extends FeatureBase, StrokeFields {
   type: "polygon";
   shapeOrigin?: ShapeOrigin;
   fillPattern: FillPattern;
+  strokeColor?: string;
 }
 
 export interface PolylineFeature extends FeatureBase, StrokeFields {

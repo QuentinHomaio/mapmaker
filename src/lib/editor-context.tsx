@@ -340,6 +340,7 @@ export function EditorProvider({ children, initialData, onSave, featureLimit = F
           smoothing: last.smoothing, strokeWidth: last.strokeWidth,
           lineStyle: last.lineStyle, lineDecoration: last.lineDecoration,
           decorationSpacing: last.decorationSpacing, fillPattern: last.fillPattern,
+          strokeColor: last.strokeColor,
         };
         break;
       case "polyline":

@@ -170,6 +170,7 @@ export function useFeatureActions({
           lineDecoration: s.activeStroke.lineDecoration,
           decorationSpacing: s.activeStroke.decorationSpacing,
           fillPattern: s.activeStroke.fillPattern,
+          strokeColor: s.activeStroke.strokeColor,
         };
         break;
     }
